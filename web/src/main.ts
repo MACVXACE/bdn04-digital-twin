@@ -174,7 +174,7 @@ export function kpis(r: SimResult, p: Preset): Kpi[] {
     {
       label: "Best compute time", value: comp === undefined ? "n/a" : fmt(comp, 1), unit: "ms",
       sub: `${CHAIN_LABELS[w]} in this tab, for ${fmt(signalMs, 0)} ms of signal`,
-      state: comp !== undefined && comp < signalMs ? "pass" : "warn", badge: comp !== undefined && comp < signalMs ? "Faster than real time" : "Slower than real time",
+      state: comp === undefined ? "info" : comp < signalMs ? "pass" : "warn", badge: comp === undefined ? "Not timed" : comp < signalMs ? "Faster than real time" : "Slower than real time",
     },
   ];
 }
