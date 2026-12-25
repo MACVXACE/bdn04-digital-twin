@@ -1,0 +1,22 @@
+{
+  "name": "bdn04-workbench-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Zero-upload, zero-backend EQS-HBC channel and adaptive noise-cancellation workbench (browser engine mirrors bdn04wb).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "bench": "tsx scripts/bench-web.ts",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.12",
+    "jsdom": "31.3.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.6",
+    "vitest": "5.1.2"
+  }
+}

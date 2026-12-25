@@ -1,0 +1,195 @@
+{
+  "version": 1,
+  "note": "Single source of truth for the Python engine (bdn04wb) and the browser engine (web/src/engine). All amplitudes are volts at the receive electrode and are scenario assumptions, not clinical measurements. Changing this file changes results/benchmarks.json only after `python -m bdn04wb.bench` is re-run.",
+  "common": {
+    "fs": 4000000,
+    "carrier_period": 8,
+    "bit_rate": 50000,
+    "duration_s": 0.04,
+    "fs_lo": 8000,
+    "v_tx": 1.0,
+    "adc_bits": 12,
+    "bpf_q": 2.5,
+    "coupling_fir": [
+      0.9,
+      0.25,
+      -0.1
+    ],
+    "anc": {
+      "n_taps": 8,
+      "nlms_mu": 0.1,
+      "nlms_eps": 1e-06,
+      "rls_lam": 0.9995,
+      "rls_delta": 0.01,
+      "rls_trace_cap": 1000000.0,
+      "dcd_lam": 0.9995,
+      "dcd_delta": 0.01,
+      "dcd_H": 1.0,
+      "dcd_Mb": 16,
+      "dcd_Nu": 4
+    },
+    "reference_leak_note": "data_leak for a low-passed body electrode = the reference low-pass gain at fc: a 2nd-order low-pass at 1 kHz passes (1 kHz / 500 kHz)^2 = 4e-6 of the 500 kHz data (assumed filter). The off-body pickup in low_snr uses 1e-3 [UNVERIFIED assumption]. The leak decides whether ANC helps or hurts: see the leak sweep in results/benchmarks.json."
+  },
+  "presets": [
+    {
+      "id": "clean",
+      "label": "Clean EQS-HBC link",
+      "description": "Wrist-to-head link, default return-path capacitances, thermal noise only (14 uV rms = 10 nV/rtHz over 2 MHz, assumed). The reference sensor sees only its own noise.",
+      "channel": {},
+      "interference": {},
+      "reference": {
+        "sees": {},
+        "noise_rms": 5e-06,
+        "data_leak": 4e-06
+      },
+      "noise_rms": 1.4e-05,
+      "adc_fs": 0.002,
+      "afe_hp_hz": 0
+    },
+    {
+      "id": "emg",
+      "label": "Heavy EMG muscle artifact",
+      "description": "Two contraction bursts of sEMG-like noise (20-450 Hz, 1 mV rms overall), a small electrode-motion step and 5 % gain modulation. Reference: a low-passed second body electrode that sees the EMG and motion but, after its 1 kHz low-pass, only 4e-6 of the 500 kHz data. DC-coupled front end (worst case).",
+      "channel": {},
+      "interference": {
+        "emg": {
+          "rms": 0.001,
+          "bursts": [
+            [
+              0.004,
+              0.012
+            ],
+            [
+              0.022,
+              0.014
+            ]
+          ],
+          "floor": 0.15
+        },
+        "motion": {
+          "steps": [
+            0.016
+          ],
+          "step_amp": 0.0005,
+          "smooth": 0.003,
+          "gain_bumps": [
+            [
+              0.004,
+              0.012
+            ],
+            [
+              0.022,
+              0.014
+            ]
+          ],
+          "gain_depth": 0.05
+        }
+      },
+      "reference": {
+        "sees": {
+          "emg": 1.0,
+          "motion": 1.0
+        },
+        "noise_rms": 5e-06,
+        "data_leak": 4e-06
+      },
+      "noise_rms": 1.4e-05,
+      "adc_fs": 0.01,
+      "afe_hp_hz": 0
+    },
+    {
+      "id": "motion_mains",
+      "label": "Motion + 50/60 Hz mains burst",
+      "description": "A 20 mV (fundamental peak) mains burst with 3rd and 5th harmonics, three electrode-motion baseline steps (up to 3 mV) and 10 % gain modulation from a posture change. Reference: low-passed second body electrode (data leak 4e-6). DC-coupled front end with a 50 mV ADC full scale so the burst does not clip.",
+      "channel": {},
+      "interference": {
+        "mains": {
+          "hz": 50,
+          "amp": 0.02,
+          "harmonics": [
+            1.0,
+            0.3,
+            0.1
+          ],
+          "phases": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "burst": [
+            0.008,
+            0.024
+          ]
+        },
+        "motion": {
+          "steps": [
+            0.006,
+            0.019,
+            0.031
+          ],
+          "step_amp": 0.003,
+          "smooth": 0.004,
+          "gain_bumps": [
+            [
+              0.005,
+              0.02
+            ]
+          ],
+          "gain_depth": 0.1
+        }
+      },
+      "reference": {
+        "sees": {
+          "mains": 1.0,
+          "motion": 1.0
+        },
+        "noise_rms": 5e-06,
+        "data_leak": 4e-06
+      },
+      "noise_rms": 1.4e-05,
+      "adc_fs": 0.05,
+      "afe_hp_hz": 0
+    },
+    {
+      "id": "low_snr",
+      "label": "Low-SNR stress test",
+      "description": "Weak return path (C_ret 0.2 pF each side), 30 uV rms noise, 2 mV of 60 Hz mains and an in-band 490 kHz interferer of 100 uV (e.g. a switching-supply harmonic picked up by the body). Reference: an off-body pickup that sees the in-band tone and mains but only 0.1 % of the data. This is the one case where a fixed band-pass cannot separate interference from data.",
+      "channel": {
+        "c_ret_tx": 2e-13,
+        "c_ret_rx": 2e-13
+      },
+      "interference": {
+        "mains": {
+          "hz": 60,
+          "amp": 0.002,
+          "harmonics": [
+            1.0,
+            0.3,
+            0.1
+          ],
+          "phases": [
+            0.0,
+            0.25,
+            0.5
+          ],
+          "burst": null
+        },
+        "inband": {
+          "hz": 490000,
+          "amp": 0.0001
+        }
+      },
+      "reference": {
+        "sees": {
+          "inband": 1.0,
+          "mains": 1.0
+        },
+        "noise_rms": 5e-06,
+        "data_leak": 0.001
+      },
+      "noise_rms": 3e-05,
+      "adc_fs": 0.005,
+      "afe_hp_hz": 0
+    }
+  ]
+}

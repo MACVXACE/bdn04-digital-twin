@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="data:," />
+    <title>BDN-04 · EQS-HBC Channel &amp; ANC Workbench</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="topbar">
+        <div class="brand">
+          <span class="logo" aria-hidden="true"></span>
+          <div>
+            <h1>EQS-HBC Channel &amp; Adaptive Noise-Cancellation Workbench</h1>
+            <p class="sub">BDN-04 · runs entirely in this tab: no upload, no server, no network · simulation model, not a medical device</p>
+          </div>
+        </div>
+        <div class="status" id="status" role="status" aria-live="polite">Idle</div>
+      </header>
+
+      <section class="card scenarios" aria-label="Scenario presets">
+        <div class="card-head"><h2>Scenario</h2><span class="hint">Pick a preset; each one runs 40 ms of link (2,000 bits) live</span></div>
+        <div class="scenario-grid" id="presets" role="group" aria-label="Presets"></div>
+        <p class="desc" id="desc"></p>
+      </section>
+
+      <section class="toolbar card" aria-label="Run parameters">
+        <div class="params">
+          <label class="field"><span>Seed</span><input id="seed" type="number" min="0" max="4294967295" step="1" value="0" inputmode="numeric" /></label>
+          <label class="field"><span>Trace in CH2</span><span class="select"><select id="chain"></select></span></label>
+          <label class="field"><span>Reference data leak</span><span class="select"><select id="leak"></select></span></label>
+          <label class="field"><span>Mains</span><span class="select"><select id="mains"><option value="preset">Preset</option><option value="50">50 Hz</option><option value="60">60 Hz</option></select></span></label>
+          <label class="field"><span>AFE high-pass</span><span class="select"><select id="afe"><option value="0">Off (DC-coupled)</option><option value="5000">5 kHz</option></select></span></label>
+        </div>
+        <div class="actions">
+          <button id="run" class="btn primary" type="button">Run</button>
+          <div class="btn-group" role="group" aria-label="Export">
+            <button id="exp-json" class="btn" type="button" disabled>Export JSON</button>
+            <button id="exp-bits" class="btn" type="button" disabled>CSV · bits</button>
+            <button id="exp-wave" class="btn" type="button" disabled>CSV · waveform</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="kpis" id="kpis" aria-label="Headline metrics of this run"></section>
+
+      <main class="charts">
+        <section class="card chart-card">
+          <div class="card-head"><h2>CH1 · Channel |H(f)|</h2><span class="hint">MNA · Gabriel 1996 tissue</span></div>
+          <div class="plot" id="cv-bode" aria-label="Channel magnitude versus frequency"></div>
+          <p class="readout" id="ro-bode"></p>
+        </section>
+        <section class="card chart-card">
+          <div class="card-head">
+            <h2>CH2 · Waveforms at the ADC</h2>
+            <div class="seg" id="zoom" role="group" aria-label="Time span">
+              <button type="button" class="seg-btn" data-span="20" aria-pressed="true">20 µs</button>
+              <button type="button" class="seg-btn" data-span="100" aria-pressed="false">100 µs</button>
+              <button type="button" class="seg-btn" data-span="1000" aria-pressed="false">1 ms</button>
+            </div>
+          </div>
+          <div class="plot" id="cv-wave" aria-label="Raw and filtered waveforms"></div>
+          <div class="under">
+            <div class="legend" id="legend-wave"></div>
+            <label class="win"><span>Start</span><input id="win" type="range" min="0" max="39980" step="10" value="0" /><output id="win-ro">0 µs</output></label>
+          </div>
+        </section>
+        <section class="card chart-card">
+          <div class="card-head"><h2>CH3 · Decision error vs time</h2><span class="hint">100-bit average, dB re ideal matched filter</span></div>
+          <div class="plot" id="cv-conv" aria-label="Convergence curves"></div>
+          <div class="legend" id="legend"></div>
+        </section>
+      </main>
+
+      <section class="lower">
+        <section class="card compare">
+          <div class="card-head"><h2>Live comparison · this run</h2><span class="hint">computed in this tab</span></div>
+          <div class="table-wrap">
+            <table id="live" class="data">
+              <thead><tr><th>Chain</th><th>Bit errors</th><th>BER</th><th class="snr-col">Decision SNR</th><th>Settle</th><th>Delay</th><th>Compute</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="readout" id="ro-live"></p>
+        </section>
+        <aside class="card takeaway" aria-label="Takeaway and run diagnostics">
+          <div class="card-head"><h2>Takeaway &amp; diagnostics</h2></div>
+          <div id="takeaway"></div>
+          <dl class="diag" id="diag"></dl>
+          <p class="scope-note">Scope: tissue parameters from Gabriel 1996; body geometry, electrodes, return path and every interference amplitude are stated assumptions. Ideal carrier sync; Irwin-Hall noise; DCD-RLS in float64. Nothing here is clinical or hardware-measured.</p>
+        </aside>
+        <section class="card bench">
+          <div class="card-head"><h2>Committed benchmark · results/benchmarks.json</h2><span class="hint">Python engine, 10 seeds, preset defaults</span></div>
+          <div class="table-wrap">
+            <table id="bench" class="data">
+              <thead><tr><th>Chain</th><th>Bit errors (BER)</th><th>Median decision SNR</th><th>SNR range</th><th>Median settle</th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <p class="readout" id="ro-bench"></p>
+        </section>
+      </section>
+    </div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

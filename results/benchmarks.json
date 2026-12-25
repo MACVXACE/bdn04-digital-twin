@@ -1,0 +1,813 @@
+{
+ "schema": 1,
+ "meta": {
+  "generated_utc": "2026-12-25T01:01:19+00:00",
+  "command": "python -m bdn04wb.bench",
+  "git_head": "bcd4dfeffe9fdcb6f2fb56af19b1e8b36e53952b",
+  "presets_sha256": "194e984ed999dc17092d109aee13375ef8d60f031815f2218fd391672a9f5730",
+  "python": "3.13.18",
+  "numpy": "2.5.5",
+  "numba": "0.68.1",
+  "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "duration_s": 0.04,
+  "bits_per_run": 1999,
+  "definitions": {
+   "ber": "bit errors / bits evaluated, summed over seeds; ber_upper95 = 3 / bits when there are 0 errors (rule of three)",
+   "snr_db": "decision SNR on the last 75 % of bits of one run: mu^2 / var of the sign-corrected integrate-and-dump statistic",
+   "settle_ms": "time until the 100-bit (2 ms) average decision error stays within 3 dB of its steady state",
+   "decision_delay": "chain delay + one bit (20 us; band-pass adds its group-delay compensation)"
+  },
+  "elapsed_s": 16.518685964000042
+ },
+ "channel": {
+  "default": {
+   "overrides": {},
+   "f_hz": 500000,
+   "mag_db": -70.44134794197441,
+   "closed_form_db": -70.39918361504137,
+   "body_spread_pct": 0.013436425975128917
+  },
+  "maity2019_table1": {
+   "overrides": {
+    "c_ret_tx": 1.5e-12,
+    "c_ret_rx": 1.5e-12,
+    "c_load": 1e-12,
+    "r_load": 10000000,
+    "c_body_total": 1.5e-10
+   },
+   "f_hz": 500000,
+   "mag_db": -44.57770111355878,
+   "closed_form_db": -44.52340246797998,
+   "body_spread_pct": 0.04013368962848099
+  },
+  "r_load_50ohm": {
+   "overrides": {
+    "r_load": 50
+   },
+   "f_hz": 500000,
+   "mag_db": -131.71422778231533,
+   "closed_form_db": -70.39918361504137,
+   "body_spread_pct": 0.013437107402639804
+  },
+  "c_ret_0p2pF": {
+   "overrides": {
+    "c_ret_tx": 2e-13,
+    "c_ret_rx": 2e-13
+   },
+   "f_hz": 500000,
+   "mag_db": -85.83805464350036,
+   "closed_form_db": -85.81226569949973,
+   "body_spread_pct": 0.005380394000192882
+  },
+  "note": "closed_form_db is the high-impedance capacitive-divider limit; it does not apply to the 50 Ohm load. Maity et al. (arXiv:1805.05200) report about -43 to -52 dB measured flat-band loss for their setup."
+ },
+ "presets": {
+  "clean": {
+   "label": "Clean EQS-HBC link",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gain_db": -70.44134794197441,
+   "sir_in_db_median": 23.639336518913243,
+   "clipped_primary_samples": 0,
+   "chains": {
+    "mf": {
+     "label": "Matched filter only",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 42.638808489766895,
+     "snr_db_min": 42.464212690223064,
+     "snr_db_max": 42.84608607716965,
+     "settle_ms_median": 0.01
+    },
+    "bpf": {
+     "label": "Band-pass + MF",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 22.416159944639045,
+     "snr_db_min": 22.294419954490216,
+     "snr_db_max": 22.778253640335244,
+     "settle_ms_median": 0
+    },
+    "nlms": {
+     "label": "NLMS ANC",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 25.559804296079086,
+     "snr_db_min": 24.86477213199654,
+     "snr_db_max": 26.202122245827123,
+     "settle_ms_median": 0
+    },
+    "rls": {
+     "label": "RLS ANC (guarded)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 38.42468937551005,
+     "snr_db_min": 37.161902444460296,
+     "snr_db_max": 38.89274000478315,
+     "settle_ms_median": 0.19,
+     "rls_resets_total": 0
+    },
+    "dcd": {
+     "label": "DCD-RLS ANC (ridge)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 39.77561954620106,
+     "snr_db_min": 38.53514588468781,
+     "snr_db_max": 40.247404288461446,
+     "settle_ms_median": 0.43,
+     "dcd_updates_per_sample_mean": 3.9999975
+    }
+   },
+   "seed0": {
+    "mf": {
+     "errors": 0,
+     "snr_db": 42.47187117329634
+    },
+    "bpf": {
+     "errors": 0,
+     "snr_db": 22.44085434424859
+    },
+    "nlms": {
+     "errors": 0,
+     "snr_db": 25.66232038575352
+    },
+    "rls": {
+     "errors": 0,
+     "snr_db": 37.161902444460296
+    },
+    "dcd": {
+     "errors": 0,
+     "snr_db": 38.53514588468781
+    }
+   }
+  },
+  "emg": {
+   "label": "Heavy EMG muscle artifact",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gain_db": -70.44134794197441,
+   "sir_in_db_median": -13.752320714701684,
+   "clipped_primary_samples": 0,
+   "chains": {
+    "mf": {
+     "label": "Matched filter only",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 34.03102603716145,
+     "snr_db_min": 33.87548376358704,
+     "snr_db_max": 34.14621808964525,
+     "settle_ms_median": 0.02
+    },
+    "bpf": {
+     "label": "Band-pass + MF",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 22.101420557728666,
+     "snr_db_min": 22.01476687051134,
+     "snr_db_max": 22.52636607932171,
+     "settle_ms_median": 0
+    },
+    "nlms": {
+     "label": "NLMS ANC",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 29.85418940467796,
+     "snr_db_min": 27.406219453949813,
+     "snr_db_max": 31.094242935238597,
+     "settle_ms_median": 10.18
+    },
+    "rls": {
+     "label": "RLS ANC (guarded)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 33.16800791041509,
+     "snr_db_min": 32.946324335866535,
+     "snr_db_max": 33.35091989158856,
+     "settle_ms_median": 0,
+     "rls_resets_total": 0
+    },
+    "dcd": {
+     "label": "DCD-RLS ANC (ridge)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 34.03095524143969,
+     "snr_db_min": 33.820951681110564,
+     "snr_db_max": 34.16099257098069,
+     "settle_ms_median": 0,
+     "dcd_updates_per_sample_mean": 3.7799725000000004
+    }
+   },
+   "seed0": {
+    "mf": {
+     "errors": 0,
+     "snr_db": 34.08233345466818
+    },
+    "bpf": {
+     "errors": 0,
+     "snr_db": 22.13099232595591
+    },
+    "nlms": {
+     "errors": 0,
+     "snr_db": 30.898384509747853
+    },
+    "rls": {
+     "errors": 0,
+     "snr_db": 32.946324335866535
+    },
+    "dcd": {
+     "errors": 0,
+     "snr_db": 34.071736479281334
+    }
+   }
+  },
+  "motion_mains": {
+   "label": "Motion + 50/60 Hz mains burst",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gain_db": -70.44134794197441,
+   "sir_in_db_median": -30.513320382176346,
+   "clipped_primary_samples": 0,
+   "chains": {
+    "mf": {
+     "label": "Matched filter only",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 28.311886546487145,
+     "snr_db_min": 28.266333680280038,
+     "snr_db_max": 28.428513827967762,
+     "settle_ms_median": 19.630000000000003
+    },
+    "bpf": {
+     "label": "Band-pass + MF",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 21.43231318594495,
+     "snr_db_min": 21.142405604494193,
+     "snr_db_max": 21.82726017794764,
+     "settle_ms_median": 0
+    },
+    "nlms": {
+     "label": "NLMS ANC",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 28.02717167195734,
+     "snr_db_min": 27.205699581877163,
+     "snr_db_max": 28.36928787458855,
+     "settle_ms_median": 0
+    },
+    "rls": {
+     "label": "RLS ANC (guarded)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 28.081183942230897,
+     "snr_db_min": 27.94583004651518,
+     "snr_db_max": 28.159410379639063,
+     "settle_ms_median": 20.97,
+     "rls_resets_total": 0
+    },
+    "dcd": {
+     "label": "DCD-RLS ANC (ridge)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 28.335940079928697,
+     "snr_db_min": 28.292300454669274,
+     "snr_db_max": 28.395280545678435,
+     "settle_ms_median": 0,
+     "dcd_updates_per_sample_mean": 1.677454375
+    }
+   },
+   "seed0": {
+    "mf": {
+     "errors": 0,
+     "snr_db": 28.266333680280038
+    },
+    "bpf": {
+     "errors": 0,
+     "snr_db": 21.56680702842936
+    },
+    "nlms": {
+     "errors": 0,
+     "snr_db": 27.459404376928042
+    },
+    "rls": {
+     "errors": 0,
+     "snr_db": 28.104414931056077
+    },
+    "dcd": {
+     "errors": 0,
+     "snr_db": 28.292300454669274
+    }
+   }
+  },
+  "low_snr": {
+   "label": "Low-SNR stress test",
+   "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+   ],
+   "gain_db": -85.83805464350036,
+   "sir_in_db_median": -32.852104001243475,
+   "clipped_primary_samples": 0,
+   "chains": {
+    "mf": {
+     "label": "Matched filter only",
+     "errors": 7520,
+     "bits": 19990,
+     "ber": 0.3761880940470235,
+     "ber_upper95": null,
+     "snr_db_median": -2.698162258429028,
+     "snr_db_min": -3.4438856199571806,
+     "snr_db_max": -2.1499071721783216,
+     "settle_ms_median": 0
+    },
+    "bpf": {
+     "label": "Band-pass + MF",
+     "errors": 7810,
+     "bits": 19990,
+     "ber": 0.3906953476738369,
+     "ber_upper95": null,
+     "snr_db_median": -3.460430689796138,
+     "snr_db_min": -4.269605370299069,
+     "snr_db_max": -2.882181641333084,
+     "settle_ms_median": 0
+    },
+    "nlms": {
+     "label": "NLMS ANC",
+     "errors": 17,
+     "bits": 19990,
+     "ber": 0.0008504252126063031,
+     "ber_upper95": null,
+     "snr_db_median": 16.21748926021335,
+     "snr_db_min": 15.782697758940545,
+     "snr_db_max": 16.596945716236736,
+     "settle_ms_median": 34.68000000000001
+    },
+    "rls": {
+     "label": "RLS ANC (guarded)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 17.936536836111618,
+     "snr_db_min": 17.534292133039497,
+     "snr_db_max": 18.25609785723181,
+     "settle_ms_median": 1.8199999999999998,
+     "rls_resets_total": 0
+    },
+    "dcd": {
+     "label": "DCD-RLS ANC (ridge)",
+     "errors": 0,
+     "bits": 19990,
+     "ber": 0,
+     "ber_upper95": 0.00015007503751875937,
+     "snr_db_median": 17.935759062247442,
+     "snr_db_min": 17.531601468825933,
+     "snr_db_max": 18.2629461422244,
+     "settle_ms_median": 1.7599999999999998,
+     "dcd_updates_per_sample_mean": 3.9237687500000007
+    }
+   },
+   "seed0": {
+    "mf": {
+     "errors": 775,
+     "snr_db": -3.4438856199571806
+    },
+    "bpf": {
+     "errors": 798,
+     "snr_db": -4.269605370299069
+    },
+    "nlms": {
+     "errors": 3,
+     "snr_db": 16.58327707929758
+    },
+    "rls": {
+     "errors": 0,
+     "snr_db": 17.67236037855994
+    },
+    "dcd": {
+     "errors": 0,
+     "snr_db": 17.6687982891728
+    }
+   }
+  }
+ },
+ "leak_sweep": {
+  "clean": [
+   {
+    "data_leak": 0,
+    "snr_db_median": {
+     "mf": 42.60880777261154,
+     "bpf": 22.426038134996485,
+     "nlms": 25.393793343976974,
+     "rls": 38.530103151748854,
+     "dcd": 39.85693525824219
+    }
+   },
+   {
+    "data_leak": 0.000004,
+    "snr_db_median": {
+     "mf": 42.60880777261154,
+     "bpf": 22.426038134996485,
+     "nlms": 25.399559681243534,
+     "rls": 38.53595154240252,
+     "dcd": 39.86641583865839
+    }
+   },
+   {
+    "data_leak": 0.0001,
+    "snr_db_median": {
+     "mf": 42.60880777261154,
+     "bpf": 22.426038134996485,
+     "nlms": 25.37322286464253,
+     "rls": 38.53754423044927,
+     "dcd": 39.752571910643816
+    }
+   },
+   {
+    "data_leak": 0.001,
+    "snr_db_median": {
+     "mf": 42.60880777261154,
+     "bpf": 22.426038134996485,
+     "nlms": 24.600686148538628,
+     "rls": 33.31234626629882,
+     "dcd": 33.79378898735517
+    }
+   },
+   {
+    "data_leak": 0.01,
+    "snr_db_median": {
+     "mf": 42.60880777261154,
+     "bpf": 22.426038134996485,
+     "nlms": 12.009367130073137,
+     "rls": 15.068542633189718,
+     "dcd": 15.09225244040403
+    }
+   }
+  ],
+  "emg": [
+   {
+    "data_leak": 0,
+    "snr_db_median": {
+     "mf": 34.061668685082005,
+     "bpf": 22.129714370952357,
+     "nlms": 29.977287085063725,
+     "rls": 33.16956352028237,
+     "dcd": 34.06940071665331
+    }
+   },
+   {
+    "data_leak": 0.000004,
+    "snr_db_median": {
+     "mf": 34.061668685082005,
+     "bpf": 22.129714370952357,
+     "nlms": 29.97942265584841,
+     "rls": 33.166237756746376,
+     "dcd": 34.071736479281334
+    }
+   },
+   {
+    "data_leak": 0.0001,
+    "snr_db_median": {
+     "mf": 34.061668685082005,
+     "bpf": 22.129714370952357,
+     "nlms": 29.876969431472506,
+     "rls": 33.222362598963656,
+     "dcd": 34.089448491632794
+    }
+   },
+   {
+    "data_leak": 0.001,
+    "snr_db_median": {
+     "mf": 34.061668685082005,
+     "bpf": 22.129714370952357,
+     "nlms": 29.7800113894237,
+     "rls": 31.182439952787647,
+     "dcd": 32.21084236576493
+    }
+   },
+   {
+    "data_leak": 0.01,
+    "snr_db_median": {
+     "mf": 34.061668685082005,
+     "bpf": 22.129714370952357,
+     "nlms": 14.875629976153359,
+     "rls": 15.360755919729925,
+     "dcd": 15.836269103406924
+    }
+   }
+  ]
+ },
+ "param_sweep": {
+  "motion_mains": [
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.01,
+    "snr_db_median": 28.249065797875463,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.1,
+    "snr_db_median": 28.05385208424125,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.5,
+    "snr_db_median": 26.524564929796153,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.999,
+    "snr_db_median": 27.85769167829528,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.9995,
+    "snr_db_median": 28.104414931056077,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.9999,
+    "snr_db_median": 28.292474799657036,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.999,
+    "snr_db_median": 28.329634162817747,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.9995,
+    "snr_db_median": 28.329301046153365,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.9999,
+    "snr_db_median": 28.328751085579174,
+    "errors": 0,
+    "bits": 9995
+   }
+  ],
+  "low_snr": [
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.01,
+    "snr_db_median": 17.901507193617157,
+    "errors": 411,
+    "bits": 9995
+   },
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.1,
+    "snr_db_median": 16.461241599820756,
+    "errors": 10,
+    "bits": 9995
+   },
+   {
+    "chain": "nlms",
+    "param": "nlms_mu",
+    "value": 0.5,
+    "snr_db_median": 10.671719889443024,
+    "errors": 59,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.999,
+    "snr_db_median": 16.47694965842355,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.9995,
+    "snr_db_median": 17.974754916970213,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "rls",
+    "param": "rls_lam",
+    "value": 0.9999,
+    "snr_db_median": 19.825904976550138,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.999,
+    "snr_db_median": 16.482113576334278,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.9995,
+    "snr_db_median": 17.97413708752443,
+    "errors": 0,
+    "bits": 9995
+   },
+   {
+    "chain": "dcd",
+    "param": "dcd_lam",
+    "value": 0.9999,
+    "snr_db_median": 19.8303167979028,
+    "errors": 0,
+    "bits": 9995
+   }
+  ]
+ },
+ "runtime_python": {
+  "nlms": {
+   "ns_per_sample_median": 27.72090000036087,
+   "ns_per_sample_best": 26.890175000460204
+  },
+  "rls": {
+   "ns_per_sample_median": 128.75870000073064,
+   "ns_per_sample_best": 128.45135624957038
+  },
+  "dcd": {
+   "ns_per_sample_median": 249.12980624947068,
+   "ns_per_sample_best": 248.07447500023727
+  },
+  "channel_point_ms_median": 0.3723870000840179,
+  "simulate_preset_s_median": 0.08790195899996434,
+  "n_samples": 160000,
+  "n_taps": 8,
+  "numba": true,
+  "note": "Wall-clock on the machine named in meta.cpu, Python engine. Not a measurement of embedded or fixed-point hardware; DCD-RLS here runs in float64 and its R update is O(N^2) per sample."
+ },
+ "web_engine": {
+  "command": "cd web && npm run bench",
+  "generated_utc": "2026-12-25T01:01:42Z",
+  "node": "v22.24.0",
+  "cpu": "Intel(R) Xeon(R) Processor @ 2.80GHz",
+  "simulate_ms_median": {
+   "clean": 152.88644599999998,
+   "emg": 158.29838100000006,
+   "motion_mains": 142.3315679999996,
+   "low_snr": 151.19561599999997
+  },
+  "kernel_ms_median": {
+   "clean": {
+    "nlms": 7.456376000000091,
+    "rls": 55.40290499999992,
+    "dcd": 53.41919199999984,
+    "bpf": 1.509769000000233,
+    "signals": 26.543898999999783
+   },
+   "emg": {
+    "nlms": 7.844299000000319,
+    "rls": 55.770342000000255,
+    "dcd": 52.838578000000325,
+    "bpf": 1.4986799999996947,
+    "signals": 33.12657100000024
+   },
+   "motion_mains": {
+    "nlms": 7.880215000000135,
+    "rls": 58.37272099999973,
+    "dcd": 39.64842000000044,
+    "bpf": 1.47806700000001,
+    "signals": 29.035523999999896
+   },
+   "low_snr": {
+    "nlms": 7.600916999999754,
+    "rls": 56.07729399999971,
+    "dcd": 42.80677199999991,
+    "bpf": 1.5310469999994893,
+    "signals": 29.878545000000486
+   }
+  },
+  "seed0_errors": {
+   "clean": {
+    "mf": 0,
+    "bpf": 0,
+    "nlms": 0,
+    "rls": 0,
+    "dcd": 0
+   },
+   "emg": {
+    "mf": 0,
+    "bpf": 0,
+    "nlms": 0,
+    "rls": 0,
+    "dcd": 0
+   },
+   "motion_mains": {
+    "mf": 0,
+    "bpf": 0,
+    "nlms": 0,
+    "rls": 0,
+    "dcd": 0
+   },
+   "low_snr": {
+    "mf": 775,
+    "bpf": 798,
+    "nlms": 3,
+    "rls": 0,
+    "dcd": 0
+   }
+  },
+  "seed0_errors_match_python": true,
+  "note": "Node.js (V8) on the CPU named here, 160,000 samples per preset, median of 5 runs. A browser tab uses the same V8-class JIT but was not measured."
+ }
+}

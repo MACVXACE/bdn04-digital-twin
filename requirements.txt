@@ -1,6 +1,5 @@
+# EQS-HBC workbench (bdn04wb) and its tests. numba is optional: without it the identical pure-Python
+# fallback runs (bit-identical results, much slower). Tested with Python 3.11.18 and 3.13.18.
 numpy>=1.24
-scipy>=1.10
-numba>=0.57
-plotly>=5.18
-streamlit>=1.38
-reedsolo>=1.7
+numba>=0.59
+pytest>=7.4
