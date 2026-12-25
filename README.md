@@ -141,6 +141,12 @@ tests/       pytest suites
 
 BDN-04 Alpha is archived on Zenodo: [doi:10.5281/zenodo.19699441](https://doi.org/10.5281/zenodo.19699441).
 
+## AI assistance
+
+Claude (Anthropic) was used for code, tests and drafting documents in this repository. The model, the presets and
+the decision to publish each result are the author's. Every number under "What the measurements show" is generated
+from `results/benchmarks.json`, and a test fails if the text and the file disagree.
+
 ## Licence
 
 MIT, see `LICENSE`.
