@@ -137,6 +137,10 @@ tests/       pytest suites
 - DCD-RLS runs in float64 here; its power-of-two step property is tested, its fixed-point behaviour is not.
 - The browser simulator was tested under Node and jsdom; no real browser was run in this verification.
 
+## Archived record
+
+BDN-04 Alpha is archived on Zenodo: [doi:10.5281/zenodo.19699441](https://doi.org/10.5281/zenodo.19699441).
+
 ## Licence
 
 MIT, see `LICENSE`.
